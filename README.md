@@ -9,3 +9,11 @@ This mod adds 3 main things, a (mostly) fully customizable water system, calcula
 <img width="415" height="195" alt="image" src="https://github.com/user-attachments/assets/d360349c-2fb5-452e-9221-80a1e1ca715c" />
 
 Im not very good at explaining how you should use these so it will mostly be up to your own experimentation but like i said, any issues shoot me a dm and ill eventually fix it
+
+
+
+## Credits & Attribution
+
+This project was developed with substantial assistance from Claude (Anthropic).
+
+Claude contributed to the mod's architecture, implementation and code generation.
