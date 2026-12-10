@@ -5,6 +5,10 @@
 - Repository management
 - Testing and maintenance
 
+### fisj-fisj
+- Linux build testing and instructions
+- Build/Linux troubleshooting
+
 ### Claude (Anthropic)
 - AI-assisted development
 - Mod architecture and implementation
