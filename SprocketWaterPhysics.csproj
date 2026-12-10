@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>SprocketWaterPhysics</AssemblyName>
+    <RootNamespace>SprocketWaterPhysics</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>0.2.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Point this at your Sprocket install, or pass -p:SprocketDir="..." to dotnet build -->
+    <SprocketDir Condition="'$(SprocketDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Sprocket</SprocketDir>
+    <CoreDir>$(SprocketDir)\BepInEx\core</CoreDir>
+    <InteropDir>$(SprocketDir)\BepInEx\interop</InteropDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(CoreDir)\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(CoreDir)\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(CoreDir)\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(CoreDir)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(CoreDir)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Il2CppSystem.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Il2CppSystem.Core.dll" Private="false" />
+    <Reference Include="$(InteropDir)\UnityEngine.dll" Private="false" />
+    <Reference Include="$(InteropDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(InteropDir)\UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(InteropDir)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(InteropDir)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.Core.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.Vehicles.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.VehicleFramework.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.VehicleDesigner.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.VehicleDesigner.Access.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.SettingsMenu.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.Properties.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Unity.InputSystem.dll" Private="false" />
+    <Reference Include="$(CoreDir)\0Harmony.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.ContinuousTracks.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.Vehicles.ContinuousTracks.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.Vehicles.ContinuousTracks.Editor.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.VehicleController.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.VehicleControl.dll" Private="false" />
+    <Reference Include="$(InteropDir)\Sprocket.Powertrains.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- Optional: copy the built DLL straight into the game's plugin folder -->
+  <Target Name="CopyToGame" AfterTargets="Build" Condition="Exists('$(SprocketDir)\BepInEx\plugins')">
+    <MakeDir Directories="$(SprocketDir)\BepInEx\plugins\SprocketWaterPhysics" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(SprocketDir)\BepInEx\plugins\SprocketWaterPhysics" />
+  </Target>
+</Project>
