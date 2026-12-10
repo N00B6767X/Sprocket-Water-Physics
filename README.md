@@ -10,8 +10,24 @@ This mod adds 3 main things, a (mostly) fully customizable water system, calcula
 
 Im not very good at explaining how you should use these so it will mostly be up to your own experimentation but like i said, any issues shoot me a dm and ill eventually fix it
 
+## How to Build
 
+### Prerequisites
+- [.NET SDK](https://dotnet.microsoft.com/)
+- A copy of the game with **BepInEx** installed
+- Required mod/game reference DLLs (such as `BepInEx.Core.dll`, `0Harmony.dll`, and the game's assembly/Unity DLLs — adjust paths to match your setup)
 
+### Build Steps
+1. Clone or download this repository.
+2. Restore dependencies and build the project:
+   ```bash
+   dotnet build -c Release
+Copy the compiled .dll from bin/Release/<TargetFramework> into Sprocket/BepInEx/plugins/ folder
+#### In linux
+1. copy this:
+    ```bash
+   dotnet build -c Release -p:SprocketDir="your/sprocket/folder/path/here" -p:EnableSourceControlManagerQueries=false
+    ```
 ## Credits & Attribution
 
 This project was developed with substantial assistance from Claude (Anthropic).
